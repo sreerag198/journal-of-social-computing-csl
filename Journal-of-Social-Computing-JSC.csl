@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       version="1.0"
+       class="in-text"
+       demote-non-dropping-particle="never"
+       default-locale="en-US">
+
+  <info>
+    <title>Journal of Social Computing</title>
+    <title-short>JSC</title-short>
+    <id>http://www.zotero.org/styles/journal-of-social-computing-custom</id>
+    <link href="http://www.zotero.org/styles/journal-of-social-computing-custom" rel="self"/>
+    <updated>2026-08-08T00:00:00+00:00</updated>
+    <author>
+      <name>Custom style based on the Journal of Social Computing author template</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="generic-base"/>
+    <summary>Custom numbered reference style based on the Journal of Social Computing manuscript template supplied by the user.</summary>
+  </info>
+
+  <locale xml:lang="en">
+    <terms>
+      <term name="page" form="short">pp.</term>
+      <term name="volume" form="short">vol.</term>
+      <term name="issue" form="short">no.</term>
+      <term name="editor" form="short">Ed.</term>
+    </terms>
+  </locale>
+
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all"
+            sort-separator=", "
+            initialize-with=". "
+            delimiter=", "
+            and="text"
+            delimiter-precedes-last="always"/>
+      <substitute>
+        <names variable="editor">
+          <name name-as-sort-order="all"
+                sort-separator=", "
+                initialize-with=". "
+                delimiter=", "
+                and="text"
+                delimiter-precedes-last="always"/>
+        </names>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="title">
+    <text variable="title" quotes="false"/>
+  </macro>
+
+  <macro name="container-title">
+    <text variable="container-title" font-style="italic"/>
+  </macro>
+
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="month-year">
+    <date variable="issued">
+      <date-part name="month" form="short"/>
+      <date-part name="year" prefix=" "/>
+    </date>
+  </macro>
+
+  <macro name="pages">
+    <text variable="page" prefix="pp. "/>
+  </macro>
+
+  <macro name="doi">
+    <text variable="DOI" prefix="doi:"/>
+  </macro>
+
+  <citation collapse="citation-number" cite-group-delimiter=", " after-collapse-delimiter=", ">
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <bibliography second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="] "/>
+
+      <choose>
+
+        <!-- Journal article -->
+        <if type="article-journal" match="any">
+          <text macro="author" suffix=", "/>
+          <text macro="title" quotes="true" suffix=", "/>
+          <text macro="container-title" suffix=", "/>
+          <group delimiter=", ">
+            <text variable="volume" prefix="vol. "/>
+            <text variable="issue" prefix="no. "/>
+            <text macro="pages"/>
+          </group>
+          <text macro="month-year" prefix=", " suffix="."/>
+          <text macro="doi" prefix=" " suffix="."/>
+        </if>
+
+        <!-- Book -->
+        <else-if type="book">
+          <text macro="author" suffix=", "/>
+          <text variable="title" font-style="italic" suffix=". "/>
+          <text variable="edition" suffix=" ed. " />
+          <text variable="publisher-place" suffix=": "/>
+          <text variable="publisher" suffix=", "/>
+          <text macro="year"/>
+        </else-if>
+
+        <!-- Book chapter -->
+        <else-if type="chapter" match="any">
+          <text macro="author" suffix=", "/>
+          <text macro="title" quotes="true" suffix=", "/>
+          <text variable="container-title" font-style="italic" suffix=", "/>
+          <names variable="editor" suffix=", Ed. ">
+            <name name-as-sort-order="all"
+                  sort-separator=", "
+                  initialize-with=". "
+                  delimiter=", "
+                  and="text"
+                  delimiter-precedes-last="always"/>
+          </names>
+          <text variable="publisher-place" prefix=" " suffix=": "/>
+          <text variable="publisher" suffix=", "/>
+          <text macro="year" suffix=", "/>
+          <text variable="page" prefix="pp. "/>
+        </else-if>
+
+        <!-- Conference paper / proceedings -->
+        <else-if type="paper-conference" match="any">
+          <text macro="author" suffix=", "/>
+          <text macro="title" quotes="true" suffix=", "/>
+          <text variable="container-title" font-style="italic" prefix="in " suffix=", "/>
+          <text variable="publisher-place" suffix=", "/>
+          <text macro="year" suffix=", "/>
+          <text variable="page" prefix="pp. "/>
+        </else-if>
+
+        <!-- Thesis / dissertation -->
+        <else-if type="thesis">
+          <text macro="author" suffix=", "/>
+          <text macro="title" quotes="true" suffix=", "/>
+          <text variable="genre" suffix=", "/>
+          <text variable="publisher-place" suffix=", "/>
+          <text macro="year"/>
+        </else-if>
+
+        <!-- Patent -->
+        <else-if type="patent">
+          <text macro="author" suffix=", "/>
+          <text macro="title" quotes="true" suffix=", "/>
+          <text variable="number" prefix="US Patent " suffix=", "/>
+          <date variable="issued">
+            <date-part name="month" form="long"/>
+            <date-part name="day" prefix=" " suffix=", "/>
+            <date-part name="year"/>
+          </date>
+        </else-if>
+
+        <!-- Generic fallback -->
+        <else>
+          <text macro="author" suffix=", "/>
+          <text macro="title" quotes="true" suffix=", "/>
+          <text macro="container-title" suffix=", "/>
+          <text macro="year"/>
+          <text macro="doi" prefix=", "/>
+        </else>
+
+      </choose>
+    </layout>
+  </bibliography>
+</style>
